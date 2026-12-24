@@ -1,4 +1,3 @@
-
 import unittest
 import math
 
@@ -25,12 +24,15 @@ class CircleTestCase(unittest.TestCase):
                 res = circle.perimeter(r)
                 self.assertAlmostEqual(res, 2 * math.pi * r)
 
-    def test_failed_examples(self):
-        with self.subTest("Площадь круга"):
-            self.assertEqual(circle.area(2), 10)
-
-        with self.subTest("Периметр круга"):
-            self.assertEqual(circle.perimeter(2), 12)
+    def test_invalid_types(self):
+        values = ["hello", "", "123", None, [], {}]
+        for r in values:
+            with self.subTest(r=r):
+                with self.assertRaises(TypeError):
+                    circle.area(r)
+                    
+                with self.assertRaises(TypeError):
+                    circle.perimeter(r)
 
 
 class SquareTestCase(unittest.TestCase):
@@ -50,12 +52,17 @@ class SquareTestCase(unittest.TestCase):
                 res = square.perimeter(a)
                 self.assertEqual(res, 4 * a)
 
-    def test_failed_examples(self):
-        with self.subTest("Площадь квадрата"):
-            self.assertEqual(square.area(3), 8)
 
-        with self.subTest("Периметр квадрата"):
-            self.assertEqual(square.perimeter(3), 10)
+    def test_invalid_types(self):
+        values = ["hello", "", "123", None, [], {}]
+        
+        for a in values:
+            with self.subTest(a=a):
+                with self.assertRaises(TypeError):
+                    square.area(a)
+                    
+                with self.assertRaises(TypeError):
+                    square.perimeter(a)
 
 
 class RectangleTestCase(unittest.TestCase):
@@ -85,12 +92,17 @@ class RectangleTestCase(unittest.TestCase):
                 res = rectangle.perimeter(a, b)
                 self.assertEqual(res, 2 * (a + b))
 
-    def test_failed_examples(self):
-        with self.subTest("Площадь прямоугольника"):
-            self.assertEqual(rectangle.area(2, 3), 5)
+    def test_invalid_types(self):
+        values = ["hello", "", "123", None, [], {}]
 
-        with self.subTest("Периметр прямоугольника"):
-            self.assertEqual(rectangle.perimeter(2, 3), 9)
+        for a in values:
+            for b in values:
+                with self.subTest(a=a, b=b):
+                    with self.assertRaises(TypeError):
+                        rectangle.area(a, b)
+
+                    with self.assertRaises(TypeError):
+                        rectangle.perimeter(a, b)
 
 
 class TriangleTestCase(unittest.TestCase):
@@ -123,12 +135,25 @@ class TriangleTestCase(unittest.TestCase):
                 res = triangle.perimeter(a, b, c)
                 self.assertEqual(res, a + b + c)
 
-    def test_failed_examples(self):
-        with self.subTest("Площадь треугольника"):
-            self.assertEqual(triangle.area(4, 5), 9)
+    def test_invalid_types(self):
+        values = ["hello", "", "123", None, [], {}]
 
-        with self.subTest("Периметр треугольника"):
-            self.assertEqual(triangle.perimeter(3, 4, 5), 11)
+        for a in values:
+            with self.subTest(a=a):
+                with self.assertRaises(TypeError):
+                    triangle.area(a, 5)
+
+                with self.assertRaises(TypeError):
+                    triangle.area(5, a)
+
+                with self.assertRaises(TypeError):
+                    triangle.perimeter(a, 3, 4)
+
+                with self.assertRaises(TypeError):
+                    triangle.perimeter(3, a, 4)
+
+                with self.assertRaises(TypeError):
+                    triangle.perimeter(3, 4, a)
 
 
 if __name__ == "__main__":

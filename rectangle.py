@@ -9,7 +9,10 @@ def area(a, b):
     Возвращаемое значение:
     Площадь прямоугольника, вычисленная по формуле a * b
     '''
-    return a * b 
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Стороны должны быть числами")
+
+    return a * b
 
 def perimeter(a, b):
     '''
@@ -22,4 +25,8 @@ def perimeter(a, b):
     Возвращаемое значение:
     Периметр прямоугольника, вычисленный по формуле 2*(a + b)
     '''
-    return 2*(a + b)
+    if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
+        raise TypeError("Стороны должны быть числами")
+
+    return 2 * (a + b)
+

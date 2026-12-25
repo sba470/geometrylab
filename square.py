@@ -16,7 +16,7 @@ def area(a):
 
 def perimeter(a):
     '''
-     Возвращает периметр квадрата
+    Возвращает периметр квадрата
 
     Параметры:
     a - длина стороны квадрата
@@ -24,8 +24,7 @@ def perimeter(a):
     Возвращаемое значение:
     Периметр квадрата, вычисленный по формуле 4 * a
     '''
-   if not isinstance(a, (int, float)):
+    if not isinstance(a, (int, float)):
         raise TypeError("Сторона должна быть числом")
 
     return 4 * a
-

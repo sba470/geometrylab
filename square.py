@@ -8,6 +8,9 @@ def area(a):
     Возвращаемое значение:
     Площадь квадрата, вычисленная по формуле a * a
     '''
+    if not isinstance(a, (int, float)):
+        raise TypeError("Сторона должна быть числом")
+
     return a * a
 
 
@@ -21,4 +24,8 @@ def perimeter(a):
     Возвращаемое значение:
     Периметр квадрата, вычисленный по формуле 4 * a
     '''
+   if not isinstance(a, (int, float)):
+        raise TypeError("Сторона должна быть числом")
+
     return 4 * a
+
